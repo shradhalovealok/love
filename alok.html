@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shradha ❤️ I Love You</title>
+    <!-- Poppins font for a modern, elegant look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) for heart and floating icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fbc2c2 0%, #f8a5a5 40%, #f6e0d9 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* floating hearts background */
+        .bg-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-hearts i {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 1.8rem;
+            animation: floatUp 12s linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* main card – romantic soft glassmorphism */
+        .proposal-card {
+            position: relative;
+            z-index: 20;
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 245, 245, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 3rem 3rem 2.5rem 2.5rem;
+            box-shadow: 0 30px 50px rgba(180, 60, 80, 0.25),
+                        0 10px 25px rgba(0, 0, 0, 0.1),
+                        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+            padding: 2.8rem 2.2rem 3.2rem 2.2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        /* subtle shine */
+        .proposal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 250, 240, 0.5), transparent 70%);
+            opacity: 0.6;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        /* floating name & title */
+        .name-tag {
+            font-family: 'Sacramento', cursive;
+            font-size: 5.2rem;
+            font-weight: 400;
+            color: #a6364f;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            text-shadow: 4px 4px 10px rgba(230, 120, 140, 0.3);
+            letter-spacing: 2px;
+            transform: rotate(-2deg);
+            animation: gentleWave 4s ease-in-out infinite;
+        }
+
+        @keyframes gentleWave {
+            0%, 100% { transform: rotate(-2deg) translateY(0); }
+            50% { transform: rotate(0deg) translateY(-5px); }
+        }
+
+        .love-badge {
+            display: inline-block;
+            background: #ffd9df;
+            padding: 0.5rem 1.8rem;
+            border-radius: 40px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #b3435c;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 12px rgba(190, 70, 80, 0.15);
+            margin-bottom: 1.3rem;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .love-badge i {
+            margin: 0 5px;
+            color: #d64161;
+            font-size: 1.2rem;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* main declaration */
+        .big-message {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #2f1b25;
+            margin: 1rem 0 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem 0.2rem;
+        }
+
+        .big-message span {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0.2rem 1rem;
+            border-radius: 100px;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .big-message i {
+            color: #c43e5a;
+            font-size: 3.5rem;
+            filter: drop-shadow(0 6px 8px rgba(200, 70, 90, 0.4));
+            margin: 0 0.1rem;
+        }
+
+        /* heartfelt paragraph */
+        .heartfelt {
+            background: rgba(255, 230, 235, 0.7);
+            border-radius: 50px 50px 30px 30px;
+            padding: 2rem 2rem;
+            margin: 2rem 0 2rem;
+            border: 2px dashed rgba(230, 120, 140, 0.5);
+            box-shadow: inset 0 0 30px rgba(255, 200, 210, 0.6);
+        }
+
+        .heartfelt p {
+            font-size: 1.35rem;
+            color: #4a2b33;
+            font-weight: 500;
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .heartfelt p:last-child {
+            margin-bottom: 0;
+        }
+
+        .heartfelt i.fa-quote-left {
+            color: #cf6f85;
+            opacity: 0.6;
+            font-size: 2rem;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .signature {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.5rem;
+            color: #a1344b;
+            margin-top: 0.5rem;
+            text-align: right;
+            padding-right: 1rem;
+        }
+
+        /* action buttons / interactive */
+        .response-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2.2rem 0 1rem;
+        }
+
+        .love-btn {
+            background: #ffeef0;
+            border: none;
+            padding: 1.2rem 2.4rem;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #a52d4a;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 15px 25px -6px #d99caa;
+            cursor: pointer;
+            transition: 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+        }
+
+        .love-btn i {
+            font-size: 1.8rem;
+            transition: transform 0.2s;
+        }
+
+        .love-btn:hover {
+            background: #ffdae2;
+            transform: scale(1.05);
+            box-shadow: 0 20px 30px -5px #c56b80;
+        }
+
+        .love-btn:hover i {
+            transform: scale(1.2);
+        }
+
+        .love-btn:active {
+            transform: scale(0.98);
+        }
+
+        #responseMessage {
+            min-height: 3.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #811e3a;
+            margin: 1.5rem 0 0.5rem;
+            background: rgba(255, 240, 235, 0.7);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+            border: 1px solid white;
+        }
+
+        .footer-note {
+            font-size: 1rem;
+            color: #ae6b7b;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.5);
+            padding-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+        }
+
+        .footer-note i {
+            color: #cb6f84;
+        }
+
+        /* responsive */
+        @media (max-width: 500px) {
+            .proposal-card {
+                padding: 1.8rem 1.2rem;
+            }
+            .name-tag {
+                font-size: 4rem;
+            }
+            .big-message {
+                font-size: 2.5rem;
+                flex-direction: column;
+            }
+            .big-message i {
+                font-size: 2.5rem;
+            }
+            .love-btn {
+                padding: 1rem 1.6rem;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- floating hearts background (dynamic) -->
+    <div class="bg-hearts" id="bgHeartsContainer"></div>
+
+    <!-- main proposal card -->
+    <main class="proposal-card">
+        <div class="name-tag">Shradha</div>
+        <div class="love-badge">
+            <i class="fas fa-heart"></i> always & forever <i class="fas fa-heart"></i>
+        </div>
+
+        <!-- I LOVE YOU in big letters -->
+        <div class="big-message">
+            <i class="fas fa-heart"></i>
+            <span>I</span>
+            <i class="fas fa-heart"></i>
+            <span>LOVE</span>
+            <i class="fas fa-heart"></i>
+            <span>YOU</span>
+            <i class="fas fa-heart"></i>
+        </div>
+
+        <!-- romantic words -->
+        <div class="heartfelt">
+            <p>
+                <i class="fas fa-quote-left"></i>
+                From the first moment I saw you, Shradha, my world became brighter.
+                Every smile, every laugh, every little thing about you makes my heart skip a beat.
+            </p>
+            <p>
+                You are the poetry my heart always wanted to write.
+                This small page is just a glimpse of the infinite love I feel for you.
+            </p>
+            <div class="signature">— forever yours</div>
+        </div>
+
+        <!-- interactive proposal question -->
+        <div style="font-size: 2rem; font-weight: 600; color:#882d45; margin: 0.2rem 0 0.8rem;">
+            💌 Will you be mine? 💌
+        </div>
+
+        <!-- buttons with cute interaction -->
+        <div class="response-area">
+            <button class="love-btn" id="yesBtn"><i class="fas fa-check-circle"></i> Yes</button>
+            <button class="love-btn" id="noBtn"><i class="fas fa-heart-broken"></i> No</button>
+        </div>
+
+        <!-- dynamic answer message -->
+        <div id="responseMessage"></div>
+
+        <!-- small footer with icons -->
+        <div class="footer-note">
+            <span><i class="fas fa-star"></i> Shradha <i class="fas fa-star"></i></span>
+            <span><i class="fas fa-infinity"></i>  I Love You  <i class="fas fa-infinity"></i></span>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            // 1. generate floating hearts in background
+            const bgContainer = document.getElementById('bgHeartsContainer');
+            const heartCount = 24;
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('i');
+                heart.className = 'fas fa-heart';
+                // random size between 1.2rem and 4rem
+                const size = 1.2 + Math.random() * 2.8;
+                heart.style.fontSize = size + 'rem';
+                heart.style.left = Math.random() * 100 + '%';
+                // random animation duration between 10s and 25s
+                const duration = 10 + Math.random() * 20;
+                heart.style.animation = `floatUp ${duration}s linear infinite`;
+                heart.style.animationDelay = -(Math.random() * 20) + 's';
+                heart.style.opacity = 0.1 + Math.random() * 0.25;
+                heart.style.color = `rgba(255, ${150 + Math.floor(70 * Math.random())}, ${170 + Math.floor(70 * Math.random())}, 0.35)`;
+                bgContainer.appendChild(heart);
+            }
+
+            // 2. interactive buttons for Shradha
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const responseDiv = document.getElementById('responseMessage');
+
+            const messages = [
+                "✨ Yay! You've made my heart soar! ✨",
+                "💖 I knew it! Shradha, you are my dream come true! 💖",
+                "🌸 Forever starts now. I love you! 🌸",
+                "💞 This is the best moment of my life! 💞",
+                "🥰 Shradha + me = infinite love 🥰"
+            ];
+
+            // no-btn messages (playful)
+            const noMessages = [
+                "😢 Oh... but my heart still beats for you!",
+                "💔 Maybe you pressed the wrong button? Try again!",
+                "😊 Just kidding, I know you mean Yes! 💕",
+                "✨ Even if you say no, I'll wait forever ✨",
+                "🌹 Check again — your heart says Yes!"
+            ];
+
+            let noCount = 0;   // count how many times No is pressed
+            let yesPressed = false;
+
+            function getRandomMessage(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+
+            yesBtn.addEventListener('click', function() {
+                if (yesPressed) {
+                    responseDiv.innerHTML = "❤️❤️ And I'll love you even more! ❤️❤️";
+                } else {
+                    responseDiv.innerHTML = getRandomMessage(messages) + "  💘";
+                    yesPressed = true;
+                    // add extra sparkle effect
+                }
+                // make it extra beautiful with a temporary animation
+                responseDiv.style.transition = '0.3s';
+                responseDiv.style.transform = 'scale(1.1)';
+                setTimeout(() => responseDiv.style.transform = 'scale(1)', 200);
+            });
+
+            noBtn.addEventListener('click', function() {
+                if (yesPressed) {
+                    // if she already said yes, no button becomes playful tease
+                    responseDiv.innerHTML = "😂 Nice try, but you already said YES! 😂";
+                } else {
+                    noCount++;
+                    // after 3 playful nos, hint it's time to say yes
+                    if (noCount >= 3) {
+                        responseDiv.innerHTML = "🙈 Shradha, you know you want to click YES! 🙈";
+                    } else {
+                        responseDiv.innerHTML = getRandomMessage(noMessages);
+                    }
+                }
+                // little shake effect
+                responseDiv.style.transition = '0.2s';
+                responseDiv.style.transform = 'rotate(1deg) scale(1.02)';
+                setTimeout(() => responseDiv.style.transform = 'rotate(0deg) scale(1)', 150);
+            });
+
+            // subtle extra: let the "No" button move slightly if hovered many times? Not needed, but cute.
+            // Optional: add a little extra romance by changing the background of the heart
+            const bigHearts = document.querySelectorAll('.big-message i');
+            function glintHearts() {
+                bigHearts.forEach((heart, index) => {
+                    setTimeout(() => {
+                        heart.style.color = '#f75c7e';
+                        heart.style.transition = '0.5s';
+                        setTimeout(() => heart.style.color = '#c43e5a', 300);
+                    }, index * 150);
+                });
+            }
+            setInterval(glintHearts, 3000);
+        })();
+    </script>
+
+    <!-- add a small touch: manual extra heart beating at the name -->
+    <div style="display: none;">visually beating love for Shradha</div>
+</body>
+</html>
